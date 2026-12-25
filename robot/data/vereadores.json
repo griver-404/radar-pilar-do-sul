@@ -1,0 +1,222 @@
+[
+  {
+    "id": 8,
+    "nome": "KARLA TATHIANE NISHI PADULA PAGIANOTTO",
+    "nome_curto": null,
+    "partido": "Partido Social Democrático (PSD)",
+    "votos": 341,
+    "aniversario": null,
+    "email_publicado": "kapagianotto@hotmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRrPQ==/medium/karla_tathiane_nishi_padula_pagianotto.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/8?idLeg=20",
+    "contagens_site": {
+      "Emendas": 8,
+      "Indicações": 274,
+      "Moções": 53,
+      "Ofícios Enviados": 292,
+      "Projetos": 38,
+      "Requerimentos": 105
+    }
+  },
+  {
+    "id": 9,
+    "nome": "LUIZ ANTONIO BRISOLA",
+    "nome_curto": null,
+    "partido": "Partido da Social Democracia Brasileira (PSDB)",
+    "votos": 300,
+    "aniversario": null,
+    "email_publicado": "brasilioines_43@hotmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TldFPQ==/medium/luiz_brisola.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/9?idLeg=20",
+    "contagens_site": {
+      "Emendas": 5,
+      "Indicações": 244,
+      "Moções": 46,
+      "Ofícios Enviados": 59,
+      "Projetos": 28,
+      "Requerimentos": 97
+    }
+  },
+  {
+    "id": 12,
+    "nome": "MARCOS FABIO MIGUEL DOS SANTOS",
+    "nome_curto": null,
+    "partido": "Partido Democrático Trabalhista (PDT)",
+    "votos": 383,
+    "aniversario": null,
+    "email_publicado": "vereadormarcosfabio@ig.com.br",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UVT0=/medium/.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/12?idLeg=20",
+    "contagens_site": {
+      "Emendas": 6,
+      "Indicações": 22,
+      "Moções": 1,
+      "Ofícios Enviados": 6,
+      "Projetos": 8,
+      "Requerimentos": 1
+    }
+  },
+  {
+    "id": 123,
+    "nome": "MIGUEL GUEDES DE CARVALHO",
+    "nome_curto": null,
+    "partido": "Partido Socialista Brasileiro (PSB)",
+    "votos": 548,
+    "aniversario": null,
+    "email_publicado": "miguelguedescarv@yahoo.com.br",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UVT1OVFk9/medium/miguel_guedes_de_carvalho.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/123?idLeg=20",
+    "contagens_site": {
+      "Emendas": 4,
+      "Indicações": 10,
+      "Moções": 1,
+      "Ofícios Enviados": 69,
+      "Projetos": 5,
+      "Requerimentos": 8
+    }
+  },
+  {
+    "id": 133,
+    "nome": "ANDERSON TOMIO MAEDA",
+    "nome_curto": null,
+    "partido": "Partido Republicanos (REPUBLICANOS)",
+    "votos": 868,
+    "aniversario": null,
+    "email_publicado": "atomiomaeda@gmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UWT1OVFk9/medium/anderson_tomio_maeda.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/133?idLeg=20",
+    "contagens_site": {
+      "Emendas": 9,
+      "Indicações": 293,
+      "Moções": 51,
+      "Ofícios Enviados": 139,
+      "Projetos": 34,
+      "Requerimentos": 46
+    }
+  },
+  {
+    "id": 134,
+    "nome": "CLAUDIO DE GOIS VIEIRA JUNIOR",
+    "nome_curto": null,
+    "partido": "Partido Social Democrático (PSD)",
+    "votos": 372,
+    "aniversario": null,
+    "email_publicado": "cal_lpa@hotmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UWT1OVGM9/medium/claudio_de_gois_vieira_junior.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/134?idLeg=20",
+    "contagens_site": {
+      "Emendas": 7,
+      "Indicações": 314,
+      "Moções": 54,
+      "Ofícios Enviados": 238,
+      "Projetos": 32,
+      "Requerimentos": 52
+    }
+  },
+  {
+    "id": 135,
+    "nome": "DANILO ROGERIO APARECIDO DE JESUS",
+    "nome_curto": null,
+    "partido": "Partido Liberal (PL)",
+    "votos": 326,
+    "aniversario": null,
+    "email_publicado": "danilomrcat@hotmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UWT1OVGc9/medium/danilo_rogerio_aparecido_de_jesus.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/135?idLeg=20",
+    "contagens_site": {
+      "Emendas": 11,
+      "Indicações": 223,
+      "Moções": 37,
+      "Ofícios Enviados": 158,
+      "Projetos": 32,
+      "Requerimentos": 79
+    }
+  },
+  {
+    "id": 136,
+    "nome": "ISABEL TAVARES DE CARVALHO RUGINE",
+    "nome_curto": null,
+    "partido": "UNIÃO BRASIL (UNIÃO)",
+    "votos": 400,
+    "aniversario": null,
+    "email_publicado": "isabel.tcr@hotmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UWT1OVGs9/medium/isabel_tavares_de_carvalho_rugine.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/136?idLeg=20",
+    "contagens_site": {
+      "Emendas": 11,
+      "Indicações": 158,
+      "Moções": 51,
+      "Ofícios Enviados": 44,
+      "Projetos": 36,
+      "Requerimentos": 105
+    }
+  },
+  {
+    "id": 138,
+    "nome": "LAERCIO VIEIRA MAIA",
+    "nome_curto": null,
+    "partido": "Partido Republicanos (REPUBLICANOS)",
+    "votos": 304,
+    "aniversario": null,
+    "email_publicado": "laerciomaia04@gmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UWT1OV0k9/medium/laercio_vieira_maia.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/138?idLeg=20",
+    "contagens_site": {
+      "Emendas": 5,
+      "Indicações": 185,
+      "Moções": 50,
+      "Ofícios Enviados": 79,
+      "Projetos": 27,
+      "Requerimentos": 18
+    }
+  },
+  {
+    "id": 139,
+    "nome": "LURIAN GABRIEL RIBEIRO DA SILVA",
+    "nome_curto": null,
+    "partido": "Partido Republicanos (REPUBLICANOS)",
+    "votos": 323,
+    "aniversario": null,
+    "email_publicado": "vereadorlurian10@gmail.com",
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRJPU5UWT1OV009/medium/lurian_gabriel_ribeiro_da_silva.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/139?idLeg=20",
+    "contagens_site": {
+      "Emendas": 6,
+      "Indicações": 156,
+      "Moções": 43,
+      "Ofícios Enviados": 67,
+      "Projetos": 33,
+      "Requerimentos": 29
+    }
+  },
+  {
+    "id": 798,
+    "nome": "VALDECI RIBEIRO DOS SANTOS",
+    "nome_curto": null,
+    "partido": "PODEMOS (PODEMOS)",
+    "votos": 261,
+    "aniversario": null,
+    "email_publicado": null,
+    "foto_url": "https://camarapilardosul.sp.gov.br/temporario/cadastros-unicos/TlRnPU5XTT1OV0k9/medium/valdeci_ribeiro_dos_santos.png",
+    "bio": null,
+    "url": "https://camarapilardosul.sp.gov.br/vereador/798?idLeg=20",
+    "contagens_site": {
+      "Emendas": 6,
+      "Indicações": 37,
+      "Moções": 4,
+      "Ofícios Enviados": 10,
+      "Projetos": 8,
+      "Requerimentos": 0
+    }
+  }
+]

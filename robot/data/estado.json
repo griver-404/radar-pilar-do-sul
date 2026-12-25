@@ -1,0 +1,46 @@
+{
+  "ultima_coleta": "2026-12-24",
+  "ultima_coleta_ok": true,
+  "total_proposituras": 3841,
+  "total_sessoes": 101,
+  "sessoes_com_tabela": 100,
+  "fatias_mensais": {
+    "indicacoes-2025": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "indicacoes-2026": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "oficios-2025": [
+      "T1",
+      "T2",
+      "T3",
+      "T4"
+    ]
+  },
+  "anos_congelados": [
+    2025
+  ]
+}

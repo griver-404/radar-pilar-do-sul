@@ -1,0 +1,120 @@
+name: Atualizar o Radar
+
+# Robô diário do Radar da Câmara de Pilar do Sul.
+# Recoleta os dados oficiais da Câmara, reconstrói o index.html e, só se
+# tudo validar, publica a atualização no GitHub Pages.
+# Em qualquer falha (coleta, reconstrução ou validação) NADA é commitado:
+# o site ao vivo fica intacto e uma issue é aberta avisando.
+#
+# Arquivos do robô (na raiz do repo):
+#   .github/workflows/atualizar.yml   <- este arquivo
+#   robot/coletar.py                  coleta incremental da Câmara
+#   robot/reconstruir.py              reconstrói o index.html a partir dos dados
+#   robot/validar.py                  valida o index.html novo antes de publicar
+#   robot/config.json                 mandatos, partidos/votos dos ex, tipos
+#   robot/data/*.json                 dataset + vereadores + sessões + frequência
+#                                     (estado.json: fatias mensais já coletadas)
+
+on:
+  schedule:
+    # 09:00, 14:00 e 19:00 em America/Sao_Paulo = 12:00, 17:00 e 22:00 UTC
+    # (o fuso de Brasília não tem horário de verão desde 2019, então o
+    # horário UTC é fixo). Três chances por dia: o servidor da Câmara é
+    # instável (respostas vazias, 403 temporário) e cada rodada é
+    # idempotente — só commita se houver mudança validada.
+    - cron: '0 12,17,22 * * *'
+  workflow_dispatch:  # permite rodar à mão, na aba Actions
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: atualizar-radar
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240  # a coleta pausa 90 s entre requisições e tenta 8x
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+        with:
+          # clone completo (não raso): o passo de publicação faz commit+push
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Coletar os dados novos da Câmara
+        id: coleta
+        run: |
+          python3 robot/coletar.py \
+            --data-dir robot/data \
+            --raw-dir /tmp/radar-raw \
+            --resumo /tmp/resumo-coleta.json \
+            --pausa 90 --tentativas 8
+          echo "resumo<<RESUMO_EOF" >> "$GITHUB_OUTPUT"
+          cat /tmp/resumo-coleta.json >> "$GITHUB_OUTPUT"
+          echo "" >> "$GITHUB_OUTPUT"
+          echo "RESUMO_EOF" >> "$GITHUB_OUTPUT"
+
+      - name: Reconstruir o index.html
+        id: reconstruir
+        run: |
+          DATA=$(date +%F)
+          python3 robot/reconstruir.py \
+            --data-dir robot/data \
+            --html index.html \
+            --data-coleta "$DATA" \
+            --out /tmp/index-novo.html
+          echo "data=$DATA" >> "$GITHUB_OUTPUT"
+
+      - name: Validar o index.html novo
+        run: |
+          python3 robot/validar.py \
+            --data-dir robot/data \
+            --html /tmp/index-novo.html \
+            --data-coleta "${{ steps.reconstruir.outputs.data }}"
+
+      - name: Publicar se houve mudança
+        run: |
+          cp /tmp/index-novo.html index.html
+          git config user.name "robô-radar"
+          git config user.email "robo-radar@users.noreply.github.com"
+          git add index.html robot/data/dataset.json robot/data/sessoes.json \
+                  robot/data/frequencia.json robot/data/vereadores.json \
+                  robot/data/estado.json
+          if git diff --cached --quiet; then
+            echo "Sem mudanças — nada para publicar."
+            exit 0
+          fi
+          git commit -m "Atualização automática: dados de $(date +%d/%m/%Y)"
+          git push
+
+      - name: Resumo da rodada
+        if: success()
+        run: |
+          echo "### Atualização do Radar — $(date +%d/%m/%Y)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/resumo-coleta.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Abrir issue se algo falhou
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const data = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Robô do Radar falhou em ${data} — site ao vivo intacto`,
+              body: `A rodada diária do robô falhou e **nada foi commitado**: o site publicado continua com os dados anteriores.\n\nVer o log da execução: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nCausas prováveis: o site da Câmara instável (respostas vazias, 403 temporário), uma troca de cadeira (nome novo na tabela de frequência — precisa de mandato, partido, votos e foto) ou uma divergência de contadores acima de 1 item.\n\nO que fazer: abrir o log, ver em qual etapa parou e, se for troca de cadeira, atualizar \`robot/config.json\` (e \`robot/data/vereadores.json\`) antes de rodar de novo.`
+            });

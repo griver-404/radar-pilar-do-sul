@@ -140,7 +140,9 @@ O `validar.py` exige o selo ao vivo, o JS (`atualizarVivo`) e a hora na
 nota do hero; e o `coletar.py`/`validar.py` não aceitam a string "NaN"
 no HTML (o JS usa `!(t.getTime()>0)` em vez de `isNaN`).
 Também corrigido junto: o texto do robô dizia "todo dia de manhã" —
-o robô roda três vezes por dia (9h, 14h e 19h) desde 25/12.
+o robô roda três vezes por dia (9h, 14h e 19h) desde 25/12 — em 26/12
+o cron mudou para 09:17, 14:17 e 19:17 (minuto 17: o GitHub descarta
+rodadas agendadas em minuto zero sob carga; três delas nunca começaram).
 
 **Incidente na publicação do selo (26/12, ~08:00):** a primeira versão
 do `index.html` com o selo subiu ao repositório com o segundo bloco

@@ -68,19 +68,23 @@ jobs:
         id: reconstruir
         run: |
           DATA=$(date +%F)
+          HORA=$(date +%FT%H:%M%:z)
           python3 robot/reconstruir.py \
             --data-dir robot/data \
             --html index.html \
             --data-coleta "$DATA" \
+            --hora-coleta "$HORA" \
             --out /tmp/index-novo.html
           echo "data=$DATA" >> "$GITHUB_OUTPUT"
+          echo "hora=$HORA" >> "$GITHUB_OUTPUT"
 
       - name: Validar o index.html novo
         run: |
           python3 robot/validar.py \
             --data-dir robot/data \
             --html /tmp/index-novo.html \
-            --data-coleta "${{ steps.reconstruir.outputs.data }}"
+            --data-coleta "${{ steps.reconstruir.outputs.data }}" \
+            --hora-coleta "${{ steps.reconstruir.outputs.hora }}"
 
       - name: Publicar se houve mudança
         run: |

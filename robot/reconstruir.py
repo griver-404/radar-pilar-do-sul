@@ -9,7 +9,9 @@ O que ele atualiza:
 - as tabelas estáticas (sessões por ano, proposituras por tipo e ano,
   gráfico mensal, Indicações por mês);
 - os números da prosa (totais, contagens por grupo, sessões, presença) e
-  as datas da coleta.
+  as datas e a hora da coleta (selo "Ao vivo" no topo, com a hora da
+  última conferência; o JS da página mostra "há X horas" e atualiza
+  a cada minuto).
 
 O que ele NÃO mexe: o contador de salário (JS client-side, Lei
 Complementar 339/2021), o CSS, os classificadores (GRUPOS/TEMAS), os
@@ -43,7 +45,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 
 TIPOS_CORE = ['Indicação', 'Requerimento', 'Moção', 'Emenda', 'Projeto de Lei',
               'Projeto de Lei Complementar', 'Projeto de Resolução',
@@ -440,11 +442,34 @@ def main():
     ap.add_argument("--html", required=True, help="index.html atual (molde)")
     ap.add_argument("--data-coleta", required=True,
                     help="data desta coleta, AAAA-MM-DD")
+    ap.add_argument("--hora-coleta", default=None,
+                    help="data/hora desta coleta, AAAA-MM-DDTHH:MM-03:00 "
+                         "(selo 'Ao vivo'; se omitido, usa meia-noite da "
+                         "data da coleta)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--config", default=None)
     args = ap.parse_args()
 
     data_coleta = date.fromisoformat(args.data_coleta)
+    fuso_sp = timezone(timedelta(hours=-3))
+    if args.hora_coleta:
+        hora_coleta = datetime.fromisoformat(args.hora_coleta)
+        if hora_coleta.tzinfo is None:
+            hora_coleta = hora_coleta.replace(tzinfo=fuso_sp)
+    else:
+        hora_coleta = datetime(data_coleta.year, data_coleta.month,
+                               data_coleta.day, tzinfo=fuso_sp)
+    hora_iso = hora_coleta.isoformat(timespec="minutes")
+    hora_curta = f"{hora_coleta.hour:02d}:{hora_coleta.minute:02d}"
+    # texto do selo sem JS (determinístico): a hora absoluta da conferência;
+    # o JS da página converte para "há X horas" ao carregar.
+    if hora_coleta.date() == data_coleta:
+        vivo_server = f"conferido hoje às {hora_curta}"
+    elif hora_coleta.date() == data_coleta - timedelta(days=1):
+        vivo_server = f"conferido ontem às {hora_curta}"
+    else:
+        vivo_server = (f"conferido em {hora_coleta.day} de "
+                       f"{MESES_LONGO[hora_coleta.month - 1]} às {hora_curta}")
     cfg_path = args.config or os.path.join(os.path.dirname(
         os.path.abspath(__file__)), 'config.json')
     cfg = json.load(open(cfg_path, encoding='utf-8'))
@@ -546,11 +571,14 @@ def main():
                              f'(padrão: {padrao[:70]!r})')
         html = rx.sub(lambda _: novo, html, count=1)
 
-    # selo do topo + nota do hero
-    re_trocar(r'Dados oficiais · coletados em [^<]*',
-              f'Dados oficiais · coletados em {data_longa}', 'selo do topo')
-    re_trocar(r'Proposituras: coleta (manual|automática) no site da Câmara, em [^.]*\.\s*(?:A atualização ainda é manual — não há robô conferindo todo dia\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara todo dia de manhã e atualiza esta página\.)',
-              f'Proposituras: coleta automática no site da Câmara, em {data_longa}.\n{cfg["texto_robo"]}',
+    # selo do topo (ao vivo) + nota do hero
+    re_trocar(r'data-ultima-coleta="[^"]*"',
+              f'data-ultima-coleta="{hora_iso}"', 'selo (data)')
+    re_trocar(r'<span id="selo-vivo">[^<]*</span>',
+              f'<span id="selo-vivo">Ao vivo · {vivo_server}</span>',
+              'selo (texto)')
+    re_trocar(r'Proposituras: coleta (manual|automática) no site da Câmara, em [^.]*\.\s*(?:A atualização ainda é manual — não há robô conferindo todo dia\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara todo dia de manhã e atualiza esta página\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara três vezes por dia e atualiza esta página\.)',
+              f'Proposituras: coleta automática no site da Câmara, em {data_longa}, às {hora_curta}.\n{cfg["texto_robo"]}',
               'nota do hero', re.S)
     # subtítulo
     re_trocar(r'O que cada vereador propôs em [^.]*, contado com dados oficiais\.',
@@ -695,7 +723,7 @@ def main():
         anos_txt = ', '.join(str(a) for a in anos[:-1]) + f' e {anos[-1]}'
     html = substituir_regiao(
         html, r'<li><strong>Coleta:</strong>.*?</li>', r'',
-        f'<li><strong>Coleta:</strong> {data_curta}, automática (robô diário), a partir da exportação de dados da Câmara '
+        f'<li><strong>Coleta:</strong> {data_curta} às {hora_curta}, automática (robô diário), a partir da exportação de dados da Câmara '
         f'(CSV por tipo e ano), das páginas dos vereadores e das tabelas de frequência das sessões. '
         f'Legislatura 2025–2028; os dados cobrem {anos_txt}.</li>',
         'item coleta')
@@ -710,6 +738,7 @@ def main():
         f.write(html)
     resumo = {
         'data_coleta': args.data_coleta,
+        'hora_coleta': hora_iso,
         'total_proposituras': total,
         'core': len(core), 'outros': outros_n,
         'grupos': {g: cont[g] for g in ['pedidos', 'perguntas', 'homenagens', 'lei', 'outros']},

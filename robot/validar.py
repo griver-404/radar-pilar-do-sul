@@ -32,6 +32,8 @@ def main():
     ap.add_argument("--data-dir", required=True)
     ap.add_argument("--html", required=True)
     ap.add_argument("--data-coleta", required=True)
+    ap.add_argument("--hora-coleta", default=None,
+                    help="data/hora desta coleta, AAAA-MM-DDTHH:MM-03:00")
     ap.add_argument("--data-anterior", default="2026-12-24")
     ap.add_argument("--config", default=None)
     args = ap.parse_args()
@@ -200,8 +202,16 @@ def main():
     data_longa = (f"{data_coleta.day} de "
                   f"{['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][data_coleta.month - 1]} "
                   f"de {data_coleta.year}")
-    check('selo do topo traz a data desta coleta',
-          f'Dados oficiais · coletados em {data_longa}' in html)
+    check('selo do topo é o selo ao vivo com a hora desta coleta',
+          'id="selo-vivo"' in html and 'Ao vivo' in html
+          and 'data-ultima-coleta="' in html
+          and (args.hora_coleta is None
+               or f'data-ultima-coleta="{args.hora_coleta}"' in html),
+          'selo sem id="selo-vivo", sem "Ao vivo" ou sem data-ultima-coleta')
+    check('o JS do selo ao vivo está presente',
+          'atualizarVivo' in html and 'selo-vivo' in html)
+    check('a nota do hero traz a data e a hora desta coleta',
+          f'em {data_longa}, às ' in html)
     if args.data_coleta != args.data_anterior:
         ant = date.fromisoformat(args.data_anterior)
         ant_longa = (f"{ant.day} de "

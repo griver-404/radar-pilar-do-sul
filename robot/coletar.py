@@ -444,7 +444,11 @@ def main():
     estado = json.load(open(estado_path, encoding="utf-8")) if os.path.exists(estado_path) else {}
 
     c = Coletor(data_dir, args.raw_dir, pause=args.pausa, tries=args.tentativas)
-    resumo = {"data_coleta": agora_sp.date().isoformat(), "ano": ano, "mes": mes,
+    # hora da coleta com fuso (-03:00 o ano todo, sem horário de verão):
+    # é ela que alimenta o selo "Ao vivo" do site.
+    hora_coleta = agora_sp.isoformat(timespec="minutes") + "-03:00"
+    resumo = {"data_coleta": agora_sp.date().isoformat(),
+              "hora_coleta": hora_coleta, "ano": ano, "mes": mes,
               "novos": 0, "alterados": 0, "novas_sessoes": 0,
               "novas_tabelas_frequencia": 0, "mudanca": False,
               "falhas": [], "novos_nomes": [], "divergencias_contadores": []}
@@ -579,6 +583,7 @@ def main():
         log(f"Contadores frescos salvos em vereadores.json "
             f"({len(contagens_frescas)} vereadores)")
     estado["ultima_coleta"] = resumo["data_coleta"]
+    estado["ultima_coleta_iso"] = resumo["hora_coleta"]
     estado["ultima_coleta_ok"] = True
     estado["total_proposituras"] = len(dataset["proposituras"])
     estado["total_sessoes"] = len(sessoes)

@@ -14,7 +14,10 @@ import argparse
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from collections import Counter
 from datetime import date
 
@@ -65,6 +68,37 @@ def main():
     html_sem_fotos = re.sub(r'data:image/[^"\']+', '', html)
     check('sem "undefined" ou "NaN" fora das fotos',
           'undefined' not in html_sem_fotos and 'NaN' not in html_sem_fotos)
+
+    # sintaxe dos blocos <script> (o node existe no runner do GitHub e
+    # nesta VM; sem ele a checagem é pulada com aviso, não falha).
+    # Lição de 26/12/2026: uma edição no fim do script removeu o fechamento
+    # `})();` e quebrou o JS da página — o round-trip não percebeu, porque
+    # só compara texto. Esta checagem existe para isso nunca mais passar.
+    blocos_js = re.findall(r'<script>(.*?)</script>', html, re.S)
+    node = shutil.which('node')
+    if node is None:
+        print('AVISO  node não encontrado — checagem de sintaxe JS pulada')
+    else:
+        erros_js = []
+        for i, bloco in enumerate(blocos_js):
+            with tempfile.NamedTemporaryFile('w', suffix='.js',
+                                             delete=False,
+                                             encoding='utf-8') as f:
+                f.write(bloco)
+                tmp = f.name
+            try:
+                r = subprocess.run([node, '--check', tmp],
+                                   capture_output=True, text=True, timeout=60)
+                if r.returncode != 0:
+                    linhas = [l.strip() for l in r.stderr.strip().splitlines()
+                             if l.strip()]
+                    det = next((l for l in linhas if 'Error' in l),
+                               linhas[0] if linhas else 'erro de sintaxe')
+                    erros_js.append(f'bloco {i}: {det}')
+            finally:
+                os.unlink(tmp)
+        check(f'os {len(blocos_js)} blocos <script> passam no node --check',
+              not erros_js, '; '.join(erros_js))
 
     # blocos de dados decodificam
     try:

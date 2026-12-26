@@ -141,3 +141,17 @@ nota do hero; e o `coletar.py`/`validar.py` não aceitam a string "NaN"
 no HTML (o JS usa `!(t.getTime()>0)` em vez de `isNaN`).
 Também corrigido junto: o texto do robô dizia "todo dia de manhã" —
 o robô roda três vezes por dia (9h, 14h e 19h) desde 25/12.
+
+**Incidente na publicação do selo (26/12, ~08:00):** a primeira versão
+do `index.html` com o selo subiu ao repositório com o segundo bloco
+`<script>` quebrado — ao inserir o JS do selo, o fechamento `})();`
+da função que envolve o código da página foi removido por engano, e
+o `node --check` acusou "Unexpected end of input". O site ao vivo
+ficou com a busca, os filtros e as abas sem funcionar (o contador de
+salário, que vive no primeiro script, continuou). A checagem do
+construtor do espaço achou o erro; o `index.html` foi corrigido no
+mesmo dia (fechamento restaurado) e o `validar.py` ganhou uma checagem
+de sintaxe JS (`node --check` nos blocos `<script>`, pulada com aviso
+quando não há node) — o validador agora tem 48 checagens, e o arquivo
+quebrado reprova nele. Lição: o round-trip compara texto, não roda o
+JS — toda mudança no script precisa do `node --check` antes de subir.

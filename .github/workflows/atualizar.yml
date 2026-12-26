@@ -59,9 +59,10 @@ jobs:
             --raw-dir /tmp/radar-raw \
             --resumo /tmp/resumo-coleta.json \
             --pausa 90 --tentativas 8
-          echo "resumo<<EOF" >> "$GITHUB_OUTPUT"
+          echo "resumo<<RESUMO_EOF" >> "$GITHUB_OUTPUT"
           cat /tmp/resumo-coleta.json >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "" >> "$GITHUB_OUTPUT"
+          echo "RESUMO_EOF" >> "$GITHUB_OUTPUT"
 
       - name: Reconstruir o index.html
         id: reconstruir

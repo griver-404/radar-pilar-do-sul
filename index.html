@@ -277,7 +277,7 @@ footer a{display:inline-flex;align-items:center;min-height:32px}
 <body>
 <main><div class="wrap">
 
-<span class="selo"><i></i>Dados oficiais · coletados em 26 de dezembro de 2026</span>
+<span class="selo" data-ultima-coleta="2026-12-26T06:17-03:00"><i></i><span id="selo-vivo">Ao vivo · conferido hoje às 06:17</span></span>
 <h1 class="logo"><span class="linha1"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true"><path d="M28 18a38 38 0 0 0 0 64"/><path d="M72 18a38 38 0 0 1 0 64"/><path d="M38 30a24 24 0 0 0 0 40"/><path d="M62 30a24 24 0 0 1 0 40"/><circle cx="50" cy="50" r="8" fill="currentColor" stroke="none"/></svg>Radar</span><span class="vermelho">Pilar</span> do Sul</h1>
 <p class="subtitulo"><strong>Raio-X da Câmara de Pilar do Sul-SP.</strong>
 O que cada vereador propôs em 2025 e 2026, contado com dados oficiais.</p>
@@ -302,8 +302,8 @@ O que cada vereador propôs em 2025 e 2026, contado com dados oficiais.</p>
 </div>
 <p class="nota">Salários: subsídios fixados pela Lei Complementar nº 339/2021 para a
 legislatura 2025–2028, somados mês a mês desde a posse — é uma estimativa, sem descontos
-nem verbas extras. Proposituras: coleta automática no site da Câmara, em 26 de dezembro de 2026.
-A atualização é automática: um robô recoleta os dados oficiais da Câmara todo dia de manhã e atualiza esta página.</p>
+nem verbas extras. Proposituras: coleta automática no site da Câmara, em 26 de dezembro de 2026, às 06:17.
+A atualização é automática: um robô recoleta os dados oficiais da Câmara três vezes por dia e atualiza esta página.</p>
 
 <section class="bloco" id="bairro">
 <p class="kicker">Comece por aqui</p>
@@ -503,8 +503,8 @@ várias vezes para a mesma rua, é sinal de que o problema continua lá.</p>
 <h3 class="sub">Fonte e coleta</h3>
 <ul>
 <li><strong>Fonte única:</strong> <a href="https://camarapilardosul.sp.gov.br" target="_blank" rel="noopener">site da Câmara Municipal de Pilar do Sul</a> (sistema próprio da Webline Sistemas — não é SAPL).</li>
-<li><strong>Coleta:</strong> 26/12/2026, automática (robô diário), a partir da exportação de dados da Câmara (CSV por tipo e ano), das páginas dos vereadores e das tabelas de frequência das sessões. Legislatura 2025–2028; os dados cobrem 2025 e 2026.</li>
-<li><strong>Atualização:</strong> automática, todo dia de manhã (GitHub Actions). Cada atualização recoleta os dados e confere os números antes de publicar.</li>
+<li><strong>Coleta:</strong> 26/12/2026 às 06:17, automática (robô diário), a partir da exportação de dados da Câmara (CSV por tipo e ano), das páginas dos vereadores e das tabelas de frequência das sessões. Legislatura 2025–2028; os dados cobrem 2025 e 2026.</li>
+<li><strong>Atualização:</strong> automática, três vezes por dia (GitHub Actions). Cada atualização recoleta os dados e confere os números antes de publicar.</li>
 </ul>
 <h3 class="sub">Como os números são contados</h3>
 <ul>
@@ -1203,8 +1203,24 @@ function limparFiltrosSemRender(){
     }
     paginaAtual=1;renderizar();irProposituras();
   }
-})();
 
+/* ---------- selo ao vivo: "há X horas" desde a última conferência ---------- */
+(function(){
+  var selo=document.querySelector('.selo'); if(!selo) return;
+  var el=document.getElementById('selo-vivo'); if(!el) return;
+  var t=new Date(selo.getAttribute('data-ultima-coleta'));
+  if(!(t.getTime()>0)) return;
+  function txt(){
+    var s=Math.max(0,Math.floor((Date.now()-t.getTime())/1000));
+    var m=Math.floor(s/60), h=Math.floor(m/60), d=Math.floor(h/24);
+    if(s<60) return 'Ao vivo · dados conferidos agora mesmo';
+    if(m<60) return 'Ao vivo · dados conferidos há '+m+(m===1?' minuto':' minutos');
+    if(h<24) return 'Ao vivo · dados conferidos há '+h+(h===1?' hora':' horas');
+    return 'Ao vivo · dados conferidos há '+d+(d===1?' dia':' dias');
+  }
+  function atualizarVivo(){ el.textContent=txt(); }
+  atualizarVivo(); setInterval(atualizarVivo,60000);
+})();
 </script>
 </body>
 </html>

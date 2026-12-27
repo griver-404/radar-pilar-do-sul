@@ -26,15 +26,18 @@ repositório — só os JSONs consolidados.
 
 ## Horário
 
-**09:00 todo dia** (America/Sao_Paulo), via cron `0 12 * * *` no
-workflow. O fuso de Brasília não tem horário de verão desde 2019,
+**14:17 e 19:17 todo dia** (America/Sao_Paulo), via cron `17 17,22 * * *`
+no workflow. O fuso de Brasília não tem horário de verão desde 2019,
 então o horário em UTC é fixo. Também dá para rodar à mão na aba
 Actions → "Atualizar o Radar" → "Run workflow".
 
-Uma rodada completa leva de 30 a 40 minutos: a coleta pausa 60 s
+A rodada da manhã (09:17) foi retirada em 27/12/2026: nunca começou
+em 3 tentativas (25, 26 e 27/12) — o GitHub descarta rodadas agendadas
+sob carga, e o minuto 17 não resolveu a manhã.
+
+Uma rodada completa leva cerca de 1 hora: a coleta pausa 90 s
 entre requisições (o servidor da Câmara é instável e devolve respostas
-vazias com frequência; o coletor tenta até 4 vezes, com espera
-crescente de 45 s).
+vazias com frequência; o coletor tenta até 8 vezes).
 
 ## Como funciona
 

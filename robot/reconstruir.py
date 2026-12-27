@@ -577,7 +577,7 @@ def main():
     re_trocar(r'<span id="selo-vivo">[^<]*</span>',
               f'<span id="selo-vivo">Ao vivo · {vivo_server}</span>',
               'selo (texto)')
-    re_trocar(r'Proposituras: coleta (manual|automática) no site da Câmara, em [^.]*\.\s*(?:A atualização ainda é manual — não há robô conferindo todo dia\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara todo dia de manhã e atualiza esta página\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara três vezes por dia e atualiza esta página\.)',
+    re_trocar(r'Proposituras: coleta (manual|automática) no site da Câmara, em [^.]*\.\s*(?:A atualização ainda é manual — não há robô conferindo todo dia\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara todo dia de manhã e atualiza esta página\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara três vezes por dia e atualiza esta página\.|A atualização é automática: um robô recoleta os dados oficiais da Câmara duas vezes por dia e atualiza esta página\.)',
               f'Proposituras: coleta automática no site da Câmara, em {data_longa}, às {hora_curta}.\n{cfg["texto_robo"]}',
               'nota do hero', re.S)
     # subtítulo

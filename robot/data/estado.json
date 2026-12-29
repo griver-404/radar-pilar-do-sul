@@ -1,9 +1,9 @@
 {
-  "ultima_coleta": "2026-12-27",
+  "ultima_coleta": "2026-12-28",
   "ultima_coleta_ok": true,
-  "total_proposituras": 3841,
+  "total_proposituras": 3842,
   "total_sessoes": 101,
-  "sessoes_com_tabela": 100,
+  "sessoes_com_tabela": 101,
   "fatias_mensais": {
     "indicacoes-2025": [
       1,
@@ -43,5 +43,5 @@
   "anos_congelados": [
     2025
   ],
-  "ultima_coleta_iso": "2026-12-27T23:09+00:00-03:00"
+  "ultima_coleta_iso": "2026-12-28T22:06+00:00-03:00"
 }

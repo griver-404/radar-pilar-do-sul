@@ -4960,6 +4960,58 @@
     ]
   },
   {
+    "sessao_numero": "0006",
+    "sessao_tipo": "Extraordinária",
+    "data": "28/12/2026",
+    "ano": 2026,
+    "registros": [
+      {
+        "nome": "KARLA TATHIANE NISHI PADULA PAGIANOTTO",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "LUIZ ANTONIO BRISOLA",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "ISABEL TAVARES DE CARVALHO RUGINE",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "ANDERSON TOMIO MAEDA",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "CLÁUDIO DE GOIS VIEIRA JÚNIOR",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "LAÉRCIO VIEIRA MAIA",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "MARCOS FÁBIO MIGUEL DOS SANTOS",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "MIGUEL GUEDES DE CARVALHO",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "VALDECI RIBEIRO DOS SANTOS",
+        "situacao": "Presente"
+      },
+      {
+        "nome": "DANILO ROGÉRIO APARECIDO DE JESUS",
+        "situacao": "Ausente"
+      },
+      {
+        "nome": "LURIAN GABRIEL RIBEIRO DA SILVA",
+        "situacao": "Ausente"
+      }
+    ]
+  },
+  {
     "sessao_numero": "0033",
     "sessao_tipo": "Ordinária",
     "data": "29/09/2026",

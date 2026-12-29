@@ -57029,6 +57029,21 @@
       "fonte_arquivo": "53-oficios-2026.csv"
     },
     {
+      "tipo": "Ofício Enviado",
+      "numero": "0472",
+      "ano": 2026,
+      "data": "28/12/2026",
+      "autores": [
+        "MESA DIRETORA 2025-2026"
+      ],
+      "autor_ids": [],
+      "autor_tipo": "outros",
+      "ementa": "Ofício nº. 0472/2026 - Devolução à Tesouraria do Saldo de Caixa em 12/2026.",
+      "situacao": "-",
+      "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=53&ano=2026&numero=0472",
+      "fonte_arquivo": "53-oficios-2026.csv"
+    },
+    {
       "tipo": "Parecer",
       "numero": "0001",
       "ano": 2026,
@@ -64639,7 +64654,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "DISPÕE SOBRE A ATUALIZAÇÃO DO VALOR DE REFERÊNCIA DO MUNICÍPIO (VRM) E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=10&ano=2026&numero=0064",
       "fonte_arquivo": "10-projeto-de-lei-2026.csv"
     },
@@ -64654,7 +64669,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "AUTORIZA O PODER EXECUTIVO A REALIZAR ABERTURA DE CRÉDITO ADICIONAL ESPECIAL NO ORÇAMENTO VIGENTE E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=10&ano=2026&numero=0065",
       "fonte_arquivo": "10-projeto-de-lei-2026.csv"
     },
@@ -64684,7 +64699,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "AUTORIZA O MUNICÍPIO DE PILAR DO SUL A CELEBRAR TERMO ADITIVO AO CONVÊNIO Nº 01/2021 FIRMADO COM A ASSOCIAÇÃO DE PAIS E AMIGOS DOS EXCEPCIONAIS DE PILAR DO SUL – APAE E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=10&ano=2026&numero=0067",
       "fonte_arquivo": "10-projeto-de-lei-2026.csv"
     },
@@ -64699,7 +64714,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "AUTORIZA O PODER EXECUTIVO MUNICIPAL A CELEBRAR TERMO ADITIVO AO CONVÊNIO DE Nº 02/2023 PARA PRORROGAÇÃO EM FAVOR DA ASSOCIAÇÃO DA SANTA CASA DE MISERICÓRDIA DE PILAR DO SUL, E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=10&ano=2026&numero=0068",
       "fonte_arquivo": "10-projeto-de-lei-2026.csv"
     },
@@ -64969,7 +64984,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "DISPÕE SOBRE O REAJUSTE SALARIAL DOS FUNCIONÁRIOS PÚBLICOS MUNICIPAIS E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=11&ano=2026&numero=0018",
       "fonte_arquivo": "11-projeto-de-lei-complementar-2026.csv"
     },
@@ -64999,7 +65014,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "DISPÕE SOBRE O REAJUSTE SALARIAL DA CLASSE DOCENTE DO QUADRO DO MAGISTÉRIO DA EDUCAÇÃO BÁSICA E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=11&ano=2026&numero=0020",
       "fonte_arquivo": "11-projeto-de-lei-complementar-2026.csv"
     },
@@ -65014,7 +65029,7 @@
       "autor_ids": [],
       "autor_tipo": "executivo",
       "ementa": "DISPÕE SOBRE A REVISÃO GERAL ANUAL DOS SALÁRIOS, REMUNERAÇÕES, VENCIMENTOS E FUNÇÕES DOS EMPREGADOS DA CÂMARA MUNICIPAL E DÁ OUTRAS PROVIDÊNCIAS",
-      "situacao": "Em Tramitação",
+      "situacao": "Aprovado",
       "fonte_url": "https://camarapilardosul.sp.gov.br/listaProposituras?tiposBusca%5B0%5D=11&ano=2026&numero=0021",
       "fonte_arquivo": "11-projeto-de-lei-complementar-2026.csv"
     },

@@ -147,6 +147,9 @@ Em 27/12 a rodada da manhã foi retirada (09:17 nunca começou em 3
 tentativas — 0 de 3) e o robô passou a rodar duas vezes por dia
 (14h17 e 19h17); o `reconstruir.py` aceita o texto "duas vezes por dia"
 no hero, senão a próxima rodada quebra.
+Em 01/01/2027 a rodada da tarde foi retirada (14:17 nunca começou em 4
+tentativas seguidas — 0 de 4) e o robô passou a rodar uma vez por dia
+(19h17); o `reconstruir.py` aceita o texto "uma vez por dia" no hero.
 
 **Incidente na publicação do selo (26/12, ~08:00):** a primeira versão
 do `index.html` com o selo subiu ao repositório com o segundo bloco

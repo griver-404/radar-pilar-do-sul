@@ -1,5 +1,5 @@
 {
-  "ultima_coleta": "2026-12-31",
+  "ultima_coleta": "2027-01-01",
   "ultima_coleta_ok": true,
   "total_proposituras": 3842,
   "total_sessoes": 101,
@@ -43,5 +43,5 @@
   "anos_congelados": [
     2025
   ],
-  "ultima_coleta_iso": "2026-12-31T19:40+00:00-03:00"
+  "ultima_coleta_iso": "2027-01-01T23:40+00:00-03:00"
 }
